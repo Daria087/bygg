@@ -1,0 +1,159 @@
+<!DOCTYPE html>
+<html lang="no">
+<head>
+<meta charset="UTF-8">
+<title>Atom-bygger</title>
+<style>
+    body {
+        font-family: Arial, sans-serif;
+        background: #0f172a;
+        color: #e5e7eb;
+        display: flex;
+        justify-content: center;
+        align-items: center;
+        height: 100vh;
+        margin: 0;
+    }
+
+    .app {
+        background: #020617;
+        padding: 20px;
+        border-radius: 12px;
+        width: 350px;
+        box-shadow: 0 0 20px rgba(0,0,0,0.6);
+    }
+
+    h1 {
+        text-align: center;
+        margin-bottom: 10px;
+    }
+
+    .controls {
+        display: grid;
+        grid-template-columns: 1fr auto auto;
+        gap: 8px;
+        margin-bottom: 15px;
+    }
+
+    button {
+        background: #2563eb;
+        border: none;
+        color: white;
+        padding: 6px 10px;
+        border-radius: 6px;
+        cursor: pointer;
+    }
+
+    button:hover {
+        background: #1d4ed8;
+    }
+
+    .stats {
+        background: #020617;
+        border: 1px solid #1e293b;
+        padding: 10px;
+        border-radius: 8px;
+        margin-bottom: 10px;
+    }
+
+    .atom-visual {
+        display: flex;
+        justify-content: center;
+        margin-top: 10px;
+    }
+
+    .nucleus {
+        background: #7c2d12;
+        border-radius: 50%;
+        padding: 20px;
+        text-align: center;
+        font-size: 12px;
+    }
+
+    .element {
+        text-align: center;
+        font-size: 18px;
+        margin-top: 10px;
+        color: #38bdf8;
+    }
+</style>
+</head>
+<body>
+
+<div class="app">
+    <h1>⚛ Atom-bygger</h1>
+
+    <div class="controls">
+        <span>Protoner</span>
+        <button onclick="change('p', -1)">−</button>
+        <button onclick="change('p', 1)">+</button>
+
+        <span>Nøytroner</span>
+        <button onclick="change('n', -1)">−</button>
+        <button onclick="change('n', 1)">+</button>
+
+        <span>Elektroner</span>
+        <button onclick="change('e', -1)">−</button>
+        <button onclick="change('e', 1)">+</button>
+    </div>
+
+    <div class="stats">
+        <div>Protoner: <span id="p">1</span></div>
+        <div>Nøytroner: <span id="n">0</span></div>
+        <div>Elektroner: <span id="e">1</span></div>
+        <div>Ladning: <span id="charge">0</span></div>
+    </div>
+
+    <div class="atom-visual">
+        <div class="nucleus">
+            Kjerne<br>
+            p + n
+        </div>
+    </div>
+
+    <div class="element" id="element">Hydrogen (H)</div>
+</div>
+
+<script>
+let atom = {
+    p: 1,
+    n: 0,
+    e: 1
+};
+
+const elements = {
+    1: "Hydrogen (H)",
+    2: "Helium (He)",
+    3: "Litium (Li)",
+    4: "Beryllium (Be)",
+    5: "Bor (B)",
+    6: "Karbon (C)",
+    7: "Nitrogen (N)",
+    8: "Oksygen (O)",
+    9: "Fluor (F)",
+    10: "Neon (Ne)"
+};
+
+function change(type, value) {
+    atom[type] = Math.max(0, atom[type] + value);
+    update();
+}
+
+function update() {
+    document.getElementById("p").textContent = atom.p;
+    document.getElementById("n").textContent = atom.n;
+    document.getElementById("e").textContent = atom.e;
+
+    const charge = atom.p - atom.e;
+    document.getElementById("charge").textContent =
+        charge > 0 ? "+" + charge : charge;
+
+    document.getElementById("element").textContent =
+        elements[atom.p] || "Ukjent grunnstoff";
+}
+
+update();
+</script>
+
+</body>
+</html>
